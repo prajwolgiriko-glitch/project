@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khwopa Secondary College - Showcase</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --navy: #1d3557;
+      --blue: #2b6cb0;
+      --green: #558b2f;
+      --orange: #c05621;
+      --card-bg: #ffffff;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --board-bg: rgba(240, 244, 248, 0.93);
+      --border-color: #dcdcdc;
+    }
+
+    body.dark-mode {
+      --card-bg: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --board-bg: rgba(15, 23, 42, 0.93);
+      --border-color: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)),
+                  url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-main);
+      padding-bottom: 40px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Top Showcase Banner */
+    .showcase-banner {
+      text-align: center;
+      padding: 18px 10px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      letter-spacing: 1.5px;
+    }
+
+    .showcase-banner h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    /* Navbar */
+    .navbar {
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      background: rgba(29, 53, 87, 0.96);
+      padding: 12px 24px;
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #90cdf4;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 5px;
+      transition: background 0.2s;
+    }
+
+    .social-icons a:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(90deg, rgba(29, 53, 87, 0.94), rgba(43, 108, 176, 0.82));
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-card h2 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 1.15rem;
+      opacity: 0.92;
+    }
+
+    /* Grid Layouts */
+    .grid-top, .grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      background: var(--board-bg);
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .flex-grow {
+      flex: 1;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: 6px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .card.no-pad {
+      padding: 0;
+    }
+
+    .card-header {
+      padding: 11px 16px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .center-header {
+      justify-content: center;
+    }
+
+    .bg-navy { background: var(--navy); }
+    .bg-blue { background: var(--blue); }
+    .bg-green { background: var(--green); }
+    .bg-orange { background: var(--orange); }
+
+    /* About Card */
+    .about-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    body.dark-mode .about-card h3 {
+      color: #90cdf4;
+    }
+
+    .about-card p {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .mt-12 { margin-top: 12px; }
+
+    .full-img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Gallery Card */
+    .gallery-card {
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .gallery-card .card-img {
+      border-radius: 0;
+      height: 145px;
+    }
+
+    .gallery-footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    /* Programs Offered */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 16px 10px;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .program-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .prog-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ebf8ff;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    /* Upcoming Events */
+    .card-body {
+      padding: 14px 16px;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .event-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .date-badge {
+      background: var(--navy);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Announcements & FAQ */
+    .info-list {
+      list-style: none;
+      padding: 14px 16px;
+    }
+
+    .info-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .text-orange {
+      color: var(--orange);
+    }
+
+    .faq-list {
+      padding: 12px 16px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 0;
+      cursor: pointer;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .faq-q i {
+      color: #d69e2e;
+    }
+
+    .faq-a {
+      display: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding-left: 22px;
+      line-height: 1.4;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Stats Strip */
+    .stats-bar {
+      background: var(--navy);
+      color: #ffffff;
+      margin: 16px 0;
+      padding: 16px 24px;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-box {
+      text-align: center;
+    }
+
+    .stat-box h4 {
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .stat-box p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .stat-highlight {
+      background: #fde68a;
+      color: #92400e;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 800;
+      display: flex;
+      gap: 16px;
+      font-size: 1rem;
+    }
+
+    /* Bottom Section */
+    .testimonial-box {
+      padding: 18px;
+      position: relative;
+      min-height: 135px;
+    }
+
+    .quote-icon {
+      font-size: 1.8rem;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .testimonial-box p {
+      font-size: 0.95rem;
+      font-style: italic;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .slider-dots {
+      background: var(--navy);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      margin: 0 4px;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+
+    /* Mini Calendar */
+    .calendar-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .calendar-table th, .calendar-table td {
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .cal-event {
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    /* Middle Photo Stack */
+    .photo-stack img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Contact Details */
+    .contact-details {
+      padding: 20px 16px;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-details p {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .contact-details p:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-details i {
+      color: var(--navy);
+      width: 18px;
+      font-size: 1.05rem;
+    }
+
+    body.dark-mode .contact-details i {
+      color: #90cdf4;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      display: flex;
+      background: #8b5e34;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    .search-wrapper input {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      outline: none;
+    }
+
+    .search-wrapper button {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      padding: 24px;
+      border-radius: 8px;
+      max-width: 550px;
+      width: 100%;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .modal-gallery-grid img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .grid-top, .grid-bottom {
+        grid-template-columns: 1fr;
+      }
+      .stats-bar {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Showcase Header -->
+  <header class="showcase-banner">
+    <h1>COLLEGE WEBSITE FEATURE SHOWCASE</h1>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="#home">Home <i class="fa-solid fa-caret-down"></i></a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#programs">Programs <i class="fa-solid fa-caret-down"></i></a></li>
+      <li><a href="#admissions">Admissions <i class="fa-solid fa-caret-down"></i></a></li>
+      <li><a href="#events">Events <i class="fa-solid fa-caret-down"></i></a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+      <button id="themeToggle" class="theme-btn">
+        <i class="fa-solid fa-circle-half-stroke"></i> Dark / Light Mode
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Hero Title Banner -->
+    <section class="hero-card" id="home">
+      <h2>Khwopa Secondary College</h2>
+      <p>Education for Excellence</p>
+    </section>
+
+    <!-- Top 3-Column Bento Grid -->
+    <section class="grid-top" id="about">
+      
+      <!-- Column 1: About Us & Campus Gallery -->
+      <div class="col-stack">
+        <div class="card about-card">
+          <h3>About Us</h3>
+          <p>
+            • Welcome to Khwopa Secondary College, dedicated to academic excellence and holistic development in the heart of Bhaktapur.
+          </p>
+          <button class="btn-primary" onclick="openModal('aboutModal')">Read More</button>
+          <img 
+            src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80" 
+            alt="College Campus Building" 
+            class="card-img mt-12"
+          />
+        </div>
+
+        <div class="card gallery-card" onclick="openModal('galleryModal')">
+          <img 
+            src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80" 
+            alt="Students in Seminar" 
+            class="card-img"
+          />
+          <div class="gallery-footer">
+            <span>Campus Gallery</span>
+            <i class="fa-regular fa-images"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Programs Offered & Upcoming Events -->
+      <div class="col-stack" id="programs">
+        <div class="card no-pad">
+          <div class="card-header bg-blue">Programs Offered</div>
+          <div class="programs-grid">
+            <div class="program-item">
+              <div class="prog-icon"><i class="fa-solid fa-flask"></i></div>
+              <span>Science</span>
+            </div>
+            <div class="program-item">
+              <div class="prog-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <span>Management</span>
+            </div>
+            <div class="program-item">
+              <div class="prog-icon"><i class="fa-solid fa-landmark"></i></div>
+              <span>Humanities</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card no-pad" id="events">
+          <div class="card-header bg-green">
+            <span>Upcoming Events</span>
+            <i class="fa-regular fa-calendar-check"></i>
+          </div>
+          <div class="card-body">
+            <div class="event-row">
+              <span class="date-badge">Oct 15</span>
+              <span>Science Exhibition</span>
+            </div>
+            <div class="event-row">
+              <span class="date-badge">Nov 01</span>
+              <span>Annual Sports Meet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card no-pad">
+          <img 
+            src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80" 
+            alt="College Courtyard" 
+            class="full-img"
+          />
+        </div>
+      </div>
+
+      <!-- Column 3: Announcements & Quick Links / FAQ -->
+      <div class="col-stack" id="admissions">
+        <div class="card no-pad">
+          <div class="card-header bg-orange">Announcements</div>
+          <ul class="info-list">
+            <li><i class="fa-solid fa-bullhorn text-orange"></i> Entrance Exam on June 25</li>
+            <li><i class="fa-solid fa-calendar-day text-orange"></i> New Semester Starts July 10</li>
+            <li><i class="fa-solid fa-graduation-cap text-orange"></i> Scholarship Applications Open!</li>
+          </ul>
+        </div>
+
+        <div class="card no-pad flex-grow">
+          <div class="card-header bg-navy">Quick Links / FAQ</div>
+          <div class="faq-list">
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-q"><i class="fa-solid fa-circle-question"></i> How to Apply?</div>
+              <div class="faq-a">Visit the Admissions office at Dekocha or fill out the online application form before June 20.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-q"><i class="fa-solid fa-circle-question"></i> What are the admission requirements?</div>
+              <div class="faq-a">SEE/SLC mark sheet, character certificate, copy of citizenship/birth certificate, and 2 passport photos.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-q"><i class="fa-solid fa-circle-question"></i> Is hostel accommodation available?</div>
+              <div class="faq-a">Yes, separate well-supervised hostel facilities are available for out-of-valley students.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Statistics Strip -->
+    <section class="stats-bar">
+      <div class="stat-box">
+        <h4>500+</h4>
+        <p>Students</p>
+      </div>
+      <div class="stat-box">
+        <h4>20+</h4>
+        <p>Programs</p>
+      </div>
+      <div class="stat-box">
+        <h4>50+</h4>
+        <p>Faculty Members</p>
+      </div>
+      <div class="stat-box">
+        <h4>15+</h4>
+        <p>Years of Excellence</p>
+      </div>
+      <div class="stat-highlight">
+        <span><i class="fa-solid fa-award"></i> 100%</span>
+        <span><i class="fa-solid fa-trophy"></i> Top Ranked</span>
+      </div>
+    </section>
+
+    <!-- Bottom 3-Column Bento Grid -->
+    <section class="grid-bottom" id="contact">
+      
+      <!-- Bottom Left: Testimonials & Event Calendar -->
+      <div class="col-stack">
+        <div class="card no-pad">
+          <div class="card-header bg-navy center-header">
+            <span>••• Student Testimonials •••</span>
+          </div>
+          <div class="testimonial-box">
+            <i class="fa-solid fa-quote-left quote-icon"></i>
+            <p id="testimonialText">
+              "Khwopa College provided me with the best education and unforgettable memories."
+            </p>
+            <strong id="testimonialAuthor">— Sujan Shrestha, B.Sc. Graduate</strong>
+          </div>
+          <div class="slider-dots">
+            <span class="dot active" onclick="setTestimonial(0)"></span>
+            <span class="dot" onclick="setTestimonial(1)"></span>
+            <span class="dot" onclick="setTestimonial(2)"></span>
+            <span class="dot" onclick="setTestimonial(3)"></span>
+          </div>
+        </div>
+
+        <div class="card no-pad">
+          <div class="card-header bg-navy">
+            <span>Event Calendar <small>(Oct)</small></span>
+            <i class="fa-regular fa-calendar"></i>
+          </div>
+          <table class="calendar-table">
+            <thead>
+              <tr>
+                <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12</td><td>13</td><td>14</td><td class="cal-event" title="Science Exhibition">15</td><td>16</td><td>17</td><td>18</td>
+              </tr>
+              <tr>
+                <td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Middle: Campus Photos Stack -->
+      <div class="col-stack photo-stack">
+        <div class="card no-pad">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=500&q=80" alt="Classroom Lecture" />
+        </div>
+        <div class="card no-pad">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=500&q=80" alt="Student Cultural Event" />
+        </div>
+        <div class="card no-pad">
+          <img src="https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=500&q=80" alt="College Building Front" />
+        </div>
+      </div>
+
+      <!-- Bottom Right: Contact Us & Search (Map Removed) -->
+      <div class="col-stack">
+        <div class="card no-pad flex-grow">
+          <div class="card-header bg-navy">
+            <span>Contact Us</span>
+            <i class="fa-solid fa-address-book"></i>
+          </div>
+          <div class="contact-details">
+            <p><i class="fa-solid fa-house"></i> Dekocha, Bhaktapur, Nepal</p>
+            <p><i class="fa-solid fa-phone"></i> +977-01-6632345</p>
+            <p><i class="fa-solid fa-envelope"></i> info@khwopacollege.edu.np</p>
+            <p><i class="fa-solid fa-clock"></i> Sun – Fri: 6:30 AM – 5:00 PM</p>
+            <p><i class="fa-solid fa-globe"></i> www.khwopacollege.edu.np</p>
+          </div>
+        </div>
+
+        <!-- Search Bar Box -->
+        <div class="search-wrapper">
+          <input type="text" id="siteSearch" placeholder="Search Our Site..." />
+          <button onclick="handleSearch()" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Modal for Read More -->
+  <div id="aboutModal" class="modal" onclick="closeModal('aboutModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close-btn" onclick="closeModal('aboutModal')">&times;</span>
+      <h3>About Khwopa Secondary College</h3>
+      <p>
+        Undertaken by Bhaktapur Municipality, Khwopa Secondary College is committed to providing quality education at an affordable cost. Located in the historic city of Bhaktapur, the institution fosters critical thinking, discipline, and community service across Science, Management, and Humanities streams.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal for Campus Gallery -->
+  <div id="galleryModal" class="modal" onclick="closeModal('galleryModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close-btn" onclick="closeModal('galleryModal')">&times;</span>
+      <h3>Campus Gallery Highlights</h3>
+      <div class="modal-gallery-grid">
+        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=400&q=80" alt="Campus 1" />
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=400&q=80" alt="Campus 2" />
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=400&q=80" alt="Campus 3" />
+        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=400&q=80" alt="Campus 4" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Dark / Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+
+    // 2. Interactive Student Testimonials Slider
+    const testimonials = [
+      {
+        text: '"Khwopa College provided me with the best education and unforgettable memories."',
+        author: '— Sujan Shrestha, B.Sc. Graduate'
+      },
+      {
+        text: '"The supportive faculty and well-equipped science labs helped me achieve top board results."',
+        author: '— Anisha Prajapati, +2 Science'
+      },
+      {
+        text: '"Affordable fees with world-class discipline right here in the heart of Bhaktapur."',
+        author: '— Roshan Suwal, Management Stream'
+      },
+      {
+        text: '"Extracurricular activities like the Science Exhibition gave me real confidence."',
+        author: '— Kritika Awal, Humanities'
+      }
+    ];
+
+    function setTestimonial(index) {
+      const textEl = document.getElementById('testimonialText');
+      const authorEl = document.getElementById('testimonialAuthor');
+      const dots = document.querySelectorAll('.dot');
+
+      textEl.textContent = testimonials[index].text;
+      authorEl.textContent = testimonials[index].author;
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    // Auto-rotate testimonials every 5 seconds
+    let currentSlide = 0;
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % testimonials.length;
+      setTestimonial(currentSlide);
+    }, 5000);
+
+    // 3. FAQ Accordion Toggle
+    function toggleFaq(element) {
+      element.classList.toggle('open');
+    }
+
+    // 4. Modal Controls
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // 5. Site Search Functionality
+    function handleSearch() {
+      const query = document.getElementById('siteSearch').value.trim().toLowerCase();
+      if (!query) {
+        alert('Please enter a keyword to search (e.g., Science, Exam, Hostel).');
+        return;
+      }
+
+      const cards = document.querySelectorAll('.card');
+      let found = false;
+
+      cards.forEach(card => {
+        card.style.outline = 'none';
+        if (card.innerText.toLowerCase().includes(query)) {
+          card.style.outline = '3px solid #f59e0b';
+          if (!found) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            found = true;
+          }
+        }
+      });
+
+      if (!found) {
+        alert(`No results found for "${query}".`);
+      }
+    }
+
+    // Allow pressing "Enter" in the search bar
+    document.getElementById('siteSearch').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        handleSearch();
+      }
+    });
+  </script>
+</body>
+</html>
